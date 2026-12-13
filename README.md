@@ -1,6 +1,6 @@
 # TapHome Claude
 
-A Claude assistant inside the TapHome Windows app: a "✦ Claude" button in the bottom-right corner of the main window (or Ctrl+Shift+K) opens a chat window. You type a task in Slovak or English, and Claude does it with the `th` skill and the tools of [TapHome-Core-WS](../TapHome-Core-WS).
+A Claude assistant inside the TapHome Windows app: a "✦ Claude" button in the bottom-right corner of the main window (or Ctrl+Shift+K) opens a chat window. You type a task in Slovak or English, and Claude does it with the `th` skill and the tools of [TapHome-Core-WS](https://github.com/SoCoxx/TapHome-Core-WS).
 
 Personal proof of concept. It is not affiliated with TapHome, and it runs their app in a way they don't support.
 
