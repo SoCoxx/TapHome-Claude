@@ -20,13 +20,35 @@ Headless mode can't ask for permission, so the tools are a fixed allow list (`Cl
 
 With the **Debug** switch on, the chat also shows every command Claude runs (`▸ …`) and every refused one (`⚠ zamietnuté: …`). The system prompt steers Claude away from what is refused (loops, `;` chains, `awk`/`sed`/`sort`/`uniq`/`cut`); `grep`, `head`, `tail` and `wc` are allowed explicitly.
 
+## Requirements
+
+| What | Why |
+|---|---|
+| Windows x64 | the app and the hook |
+| TapHome app from the Microsoft Store | `start.ps1` copies it; it must be closed while TapHome Claude runs |
+| .NET SDK that can build `net10.0` | `start.ps1` builds the hook on every start. No separate .NET runtime: the app is self-contained |
+| Claude Code (`claude.exe`), logged in | the agent itself. Every question counts against your Claude usage (so far the equivalent of $0.15–0.35 per question) |
+| Git for Windows (Git Bash) | Claude Code on Windows runs commands through it. The PowerShell tool is denied |
+| Node.js 20 or newer | the TapHome-Core-WS tools |
+| A TapHome-Core-WS clone | the tools (`probe/*.mjs`) and the `th` skill (`.claude/skills/th`). Claude runs in the clone, so the skill loads by itself. Default `%USERPROFILE%\GIT\TapHome-Core-WS`, or set `TAPHOME_CORE_WS` |
+| `config.json` in the clone | the Core's IP address, a local admin user, and the password salt (`node probe/auth.mjs` fills it in). See the TapHome-Core-WS README |
+| Network | the Core's LAN, and internet for Claude |
+
 ## Use
 
 1. Close the TapHome app from the Store. While it runs, the copy exits at once as a second instance.
-2. `powershell -ExecutionPolicy Bypass -File start.ps1`
-3. Log in to the Core in the copy once. An unpackaged copy keeps its settings apart from the Store app.
+2. Run `powershell -ExecutionPolicy Bypass -File start.ps1`, or use a desktop shortcut to the same command (window style "Minimized"). The script refuses to start while the Store app or TapHome Claude is already running. It reports that, and any failure, in a message box, so the minimized window can't hide it.
+
+The copy shares the Store app's login and settings, so no second login is needed.
 
 Log: `%LOCALAPPDATA%\TapHomeClaude\hook.log`. Environment overrides: `TAPHOME_CORE_WS` (the clone), `TAPHOME_CLAUDE_EXE` (claude.exe).
+
+## When something stops working
+
+- **TapHome updated from the Store:** `start.ps1` notices the new version, re-copies the app and rebuilds the hook. If TapHome changed its window structure and the button doesn't appear, Ctrl+Shift+K still opens the chat (check `hook.log`).
+- **Core updated:** the tools print `UNTESTED Core` and refuse to write until `node probe/version.mjs accept` is run in a terminal. TapHome Claude never runs it.
+- **VS Code or its Claude Code extension removed:** `claude.exe` is gone. Install Claude Code on its own, or set `TAPHOME_CLAUDE_EXE`.
+- **Logged out of Claude Code:** every question ends with an error until you log in again.
 
 ## Known limits
 
