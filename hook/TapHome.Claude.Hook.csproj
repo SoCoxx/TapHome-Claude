@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>TapHome.Claude.Hook</AssemblyName>
+    <RootNamespace>TapHomeClaude</RootNamespace>
+    <!-- The copy of the TapHome app (made by start.ps1); we compile against its own Avalonia,
+         so the hook always matches the version the app ships. -->
+    <TapHomeAppDir Condition="'$(TapHomeAppDir)' == ''">$(LOCALAPPDATA)\TapHomeClaude\app</TapHomeAppDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Avalonia.Base">
+      <HintPath>$(TapHomeAppDir)\Avalonia.Base.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Avalonia.Controls">
+      <HintPath>$(TapHomeAppDir)\Avalonia.Controls.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
